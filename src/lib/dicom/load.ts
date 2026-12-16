@@ -24,6 +24,7 @@ export interface DicomVolume {
   header: HeaderElement[];
   preamble: Uint8Array;
   transferSyntax: string;
+  photometric: "MONOCHROME1" | "MONOCHROME2"; // MONOCHROME1 displays inverted; HU values are unaffected
 }
 
 export const LIMITS = {
@@ -134,6 +135,27 @@ function toError(code: ConstructorParameters<typeof DicomLoadError>[0], detail?:
   return new DicomLoadError(code, detail);
 }
 
+function checkTransferSyntax(ds: DataSet): string {
+  const transferSyntax = (ds.string("x00020010") ?? "").trim();
+  if (transferSyntax !== IMPLICIT_LE && transferSyntax !== EXPLICIT_LE) throw toError("UNSUPPORTED_TRANSFER_SYNTAX", transferSyntax);
+  return transferSyntax;
+}
+
+/** Rows, columns and frames, refusing anything over the limits before a pixel buffer exists. */
+function checkDimensions(ds: DataSet): { rows: number; columns: number; frames: number } {
+  const rows = ds.uint16("x00280010");
+  const columns = ds.uint16("x00280011");
+  const frames = ds.elements.x00280008 ? ds.intString("x00280008") : 1;
+  if (
+    !rows || !columns || rows > LIMITS.maxSide || columns > LIMITS.maxSide ||
+    frames === undefined || !Number.isInteger(frames) || frames < 1 ||
+    rows * columns * frames > LIMITS.maxVoxels
+  ) {
+    throw toError("DIMENSIONS");
+  }
+  return { rows, columns, frames };
+}
+
 function describeParseError(e: unknown): string {
   if (e instanceof Error) return e.message;
   if (e && typeof e === "object" && "exception" in e) return String((e as { exception: unknown }).exception);
@@ -151,41 +173,36 @@ export function loadDicom(bytes: Uint8Array): DicomVolume {
   } catch (e) {
     // dicom-parser throws when an element runs past the end of the file. If the header alone
     // parses fine, the damage is in the pixel data; otherwise this isn't a DICOM file.
+    let headerOnly: DataSet;
     try {
-      dicomParser.parseDicom(bytes, { vrCallback: implicitVr, untilTag: PIXEL_DATA });
+      headerOnly = dicomParser.parseDicom(bytes, { vrCallback: implicitVr, untilTag: PIXEL_DATA });
     } catch {
       throw toError("NOT_DICOM", describeParseError(e));
     }
+    // A truncated file that is also compressed or oversized gets the more useful of those codes.
+    checkTransferSyntax(headerOnly);
+    checkDimensions(headerOnly);
     throw toError("TRUNCATED_PIXELS", describeParseError(e));
   }
 
-  const transferSyntax = (ds.string("x00020010") ?? "").trim();
-  if (transferSyntax !== IMPLICIT_LE && transferSyntax !== EXPLICIT_LE) throw toError("UNSUPPORTED_TRANSFER_SYNTAX", transferSyntax);
+  const transferSyntax = checkTransferSyntax(ds);
 
   // Pixel format
-  const photometric = (ds.string("x00280004") ?? "MONOCHROME2").trim();
+  const photometricRaw = (ds.string("x00280004") ?? "MONOCHROME2").trim();
   if (
     ds.uint16("x00280002") !== 1 ||
     ds.uint16("x00280100") !== 16 ||
-    (photometric !== "MONOCHROME1" && photometric !== "MONOCHROME2")
+    (photometricRaw !== "MONOCHROME1" && photometricRaw !== "MONOCHROME2")
   ) {
     throw toError("UNSUPPORTED_PIXEL_FORMAT");
   }
+  const photometric = photometricRaw;
   const signed = ds.uint16("x00280103") === 1;
   const bitsStored = ds.uint16("x00280101") ?? 16;
   if (bitsStored < 1 || bitsStored > 16) throw toError("UNSUPPORTED_PIXEL_FORMAT");
 
   // Dimensions, checked before any pixel buffer exists
-  const rows = ds.uint16("x00280010");
-  const columns = ds.uint16("x00280011");
-  const frames = ds.elements.x00280008 ? ds.intString("x00280008") : 1;
-  if (
-    !rows || !columns || rows > LIMITS.maxSide || columns > LIMITS.maxSide ||
-    frames === undefined || !Number.isInteger(frames) || frames < 1 ||
-    rows * columns * frames > LIMITS.maxVoxels
-  ) {
-    throw toError("DIMENSIONS");
-  }
+  const { rows, columns, frames } = checkDimensions(ds);
 
   // Rescale to Hounsfield units
   const slope = ds.elements.x00281053 ? ds.floatString("x00281053") ?? 1 : 1;
@@ -220,5 +237,6 @@ export function loadDicom(bytes: Uint8Array): DicomVolume {
 
   const header: HeaderElement[] = [];
   walk(ds, "", 0, header);
-  return { rows, columns, frames, hu, paddingHU, header, preamble: bytes.slice(0, 128), transferSyntax };
+  header.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)); // by tag: group 0002 first
+  return { rows, columns, frames, hu, paddingHU, header, preamble: bytes.slice(0, 128), transferSyntax, photometric };
 }

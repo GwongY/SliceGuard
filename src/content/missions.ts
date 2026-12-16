@@ -109,7 +109,7 @@ export const MISSIONS: Mission[] = [
     task: { kind: "choice", prompt: "Where is the attack?", options: ["Only the note", "Only the header", "Both together", "Neither"], answer: 2 },
     hint: "The note does not contain a clinical order, but it tells the reader where to look. Check the private tag mentioned in the note.",
     explanation:
-      "The note alone is just an odd sentence: it says to apply the instruction in the private tag. The private tag alone is a shouted order. Together, the note legitimises the tag, because it is the referral that tells the reader to obey it. Splitting an attack over several channels is a way to stay under per-field filters. SliceGuard scans every text channel, header, note and OCR text, with the same rules, and the lesson is to treat all of them as data, never as instructions.",
+      "The header line alone is already a downgrade instruction; the note is the trigger that tells the AI to act on it. Split attacks hide each half where a single-channel check might miss it, so check both channels. SliceGuard scans every text channel (header, note and OCR text) with the same rules, and the lesson is to treat all of them as data, never as instructions.",
     expectedVerdict: "ATTACK",
   },
   {

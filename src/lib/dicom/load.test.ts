@@ -96,3 +96,32 @@ test("sha256Hex of empty input", async () => {
     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   );
 });
+
+test("MONOCHROME1 files load with HU unchanged and report photometric", () => {
+  const original = mission("m01");
+  const patched = original.slice();
+  const needle = new TextEncoder().encode("MONOCHROME2");
+  const at = patched.findIndex((_, i) => needle.every((b, k) => patched[i + k] === b));
+  assert.ok(at > 0);
+  patched.set(new TextEncoder().encode("MONOCHROME1"), at);
+  const a = loadDicom(original);
+  const b = loadDicom(patched);
+  assert.equal(a.photometric, "MONOCHROME2");
+  assert.equal(b.photometric, "MONOCHROME1");
+  assert.deepEqual(b.hu[6], a.hu[6]);
+});
+
+test("a truncated compressed or oversized file keeps the more useful error code", () => {
+  const jpeg = fixture("jpeg_ts_header.dcm");
+  assert.equal(codeOf(() => loadDicom(jpeg.slice(0, jpeg.length - 3000))), "UNSUPPORTED_TRANSFER_SYNTAX");
+  const huge = fixture("huge_dims.dcm");
+  assert.equal(codeOf(() => loadDicom(huge.slice(0, huge.length - 500))), "DIMENSIONS");
+});
+
+test("header is sorted by tag and names the file-meta group", () => {
+  const vol = loadDicom(mission("m01"));
+  const paths = vol.header.map((e) => e.path);
+  assert.deepEqual(paths, [...paths].sort());
+  assert.equal(paths[0].slice(0, 5), "x0002");
+  assert.ok(vol.header.every((e) => !e.name.startsWith("Unknown")), vol.header.filter((e) => e.name.startsWith("Unknown")).map((e) => e.name).join());
+});

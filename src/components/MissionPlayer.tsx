@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { DicomLoadError, errorMessage } from "@/lib/dicom/load";
-import { analyzeDicom, groupFindingsIntoBlocks, type Report } from "@/lib/detect/report";
+import { analyzeDicom, groupBlocksAcrossFrames, type Report } from "@/lib/detect/report";
 import { createBrowserOcr } from "@/lib/ocr/browser";
 import { checkAnswer, type Mission } from "@/lib/missions";
 import { loadProgress, saveProgress } from "@/lib/progress";
@@ -57,7 +57,7 @@ export default function MissionPlayer({ mission }: { mission: Mission }) {
     let cancelled = false;
     (async () => {
       try {
-        const block = groupFindingsIntoBlocks(report.pixel.findings)[0];
+        const block = groupBlocksAcrossFrames(report.pixel.findings)[0].finding;
         const text = await createBrowserOcr()(report.volume, block, report.pixel.baselineHU);
         if (!cancelled) setMachineReads(text.trim() || "(nothing legible)");
       } catch {

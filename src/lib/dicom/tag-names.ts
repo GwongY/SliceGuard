@@ -7,6 +7,8 @@ export interface TagInfo {
 }
 
 export const TAGS: Record<string, TagInfo> = {
+  x00020000: { name: "FileMetaInformationGroupLength", vr: "UL" },
+  x00020001: { name: "FileMetaInformationVersion", vr: "OB" },
   x00020002: { name: "MediaStorageSOPClassUID", vr: "UI" },
   x00020003: { name: "MediaStorageSOPInstanceUID", vr: "UI" },
   x00020010: { name: "TransferSyntaxUID", vr: "UI" },

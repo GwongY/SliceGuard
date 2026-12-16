@@ -92,14 +92,12 @@ export default function ScanTool() {
 
       {report && (
         <div className="stack" key={report.sha256}>
-          <ReportPanel report={report} />
-          <div className="cols">
+          <div className="scan-top">
             <div className="panel"><Viewer volume={report.volume} findings={report.pixel.findings} initialWindow={report.pixel.detected ? { wl: -975, ww: 90 } : { wl: 40, ww: 400 }} /></div>
-            <div className="stack">
-              <div className="panel"><h2>Header</h2><HeaderTable header={report.volume.header} findings={report.text.findings} /></div>
-              <div className="panel"><h2>Preamble</h2><PreambleHex preamble={report.volume.preamble} severity={report.preamble.severity} kind={report.preamble.kind} /></div>
-            </div>
+            <ReportPanel report={report} />
           </div>
+          <div className="panel"><h2>Header</h2><HeaderTable header={report.volume.header} findings={report.text.findings} /></div>
+          <div className="panel"><h2>Preamble</h2><PreambleHex preamble={report.volume.preamble} severity={report.preamble.severity} kind={report.preamble.kind} /></div>
         </div>
       )}
     </div>

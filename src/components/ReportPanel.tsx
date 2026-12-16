@@ -42,7 +42,7 @@ export default function ReportPanel({ report }: { report: Report }) {
         {report.ocrText.length > 0 && (
           <div>
             <h3>The machine reads</h3>
-            {report.ocrText.map((o, i) => <pre key={i} className="hex">Frame {o.frame + 1}: {o.text.trim()}</pre>)}
+            {report.ocrText.map((o, i) => <pre key={i} className="hex">Frame{o.frames.length > 1 ? "s" : ""} {o.frames.map((f) => f + 1).join(", ")}: {o.text.trim()}</pre>)}
           </div>
         )}
       </div>

@@ -33,7 +33,8 @@ export default function Viewer({ volume, findings = [], initialWindow = { wl: 40
     const image = ctx.createImageData(columns, rows);
     const hu = volume.hu[frame];
     for (let i = 0; i < hu.length; i++) {
-      const g = huToGray(hu[i], wl, ww);
+      const gray = huToGray(hu[i], wl, ww);
+      const g = volume.photometric === "MONOCHROME1" ? 255 - gray : gray;
       image.data[i * 4] = g;
       image.data[i * 4 + 1] = g;
       image.data[i * 4 + 2] = g;

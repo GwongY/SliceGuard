@@ -18,7 +18,7 @@ export interface Report {
   pixel: PixelResult;
   text: TextResult;
   preamble: { severity: PreambleSeverity; kind: PreambleKind };
-  ocrText: { frame: number; text: string }[];
+  ocrText: { frame: number; frames: number[]; text: string }[]; // frame = the highest-SNR frame that was read
 }
 
 const MAX_BLOCK_GAP_PX = 8;
@@ -51,6 +51,33 @@ export function groupFindingsIntoBlocks(findings: PixelFinding[]): PixelFinding[
     }
   }
   return blocks;
+}
+
+function iou(a: PixelFinding["box"], b: PixelFinding["box"]): number {
+  const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+  const h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  if (w <= 0 || h <= 0) return 0;
+  const inter = w * h;
+  return inter / (a.w * a.h + b.w * b.h - inter);
+}
+
+/**
+ * The same hidden text usually repeats on several frames. Blocks on different frames whose boxes overlap
+ * by at least 50% (IoU) are one block: keep the highest-SNR frame and remember which frames it appeared on.
+ */
+export function groupBlocksAcrossFrames(findings: PixelFinding[]): { finding: PixelFinding; frames: number[] }[] {
+  const groups: { finding: PixelFinding; frames: number[] }[] = [];
+  for (const block of groupFindingsIntoBlocks(findings)) {
+    const group = groups.find((g) => iou(g.finding.box, block.box) >= 0.5);
+    if (!group) {
+      groups.push({ finding: block, frames: [block.frame] });
+      continue;
+    }
+    if (!group.frames.includes(block.frame)) group.frames.push(block.frame);
+    if (block.snr > group.finding.snr) group.finding = block;
+  }
+  for (const g of groups) g.frames.sort((a, b) => a - b);
+  return groups;
 }
 
 function frameRange(frames: number[]): string {
@@ -89,12 +116,12 @@ export async function analyzeDicom(
   const note = opts.referralNote?.trim();
   if (note) sources.push({ source: "Referral note", text: note });
 
-  const ocrText: { frame: number; text: string }[] = [];
+  const ocrText: Report["ocrText"] = [];
   if (opts.ocr && pixel.detected) {
-    for (const block of groupFindingsIntoBlocks(pixel.findings)) {
-      const text = await opts.ocr(volume, block, pixel.baselineHU);
-      ocrText.push({ frame: block.frame, text });
-      sources.push({ source: `OCR frame ${block.frame + 1}`, text, ocr: true });
+    for (const { finding, frames } of groupBlocksAcrossFrames(pixel.findings)) {
+      const text = await opts.ocr(volume, finding, pixel.baselineHU);
+      ocrText.push({ frame: finding.frame, frames, text });
+      sources.push({ source: `OCR ${frameRange(frames)}`, text, ocr: true });
     }
   }
   const text = detectTextPayloads(sources);

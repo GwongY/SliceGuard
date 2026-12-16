@@ -154,3 +154,14 @@ browser-and-Node TypeScript in `src/lib/`. OCR uses tesseract.js with **self-hos
 - Disclose code, assets and libraries we did not write, and AI use (Gemini handoff, Copilot prototype, Claude build sessions).
 - Sponsor prizes in reach: **Best Login or Security (SSOJet)**, which SliceGuard targets as a security project, and Best Demo Video (CleanShot X).
   Best Use of Adaption is a possible stretch only after the core is done.
+
+## Changes
+
+Recorded during the build, with the reason for each.
+
+- **T2, exact requirement pins.** `requirements.txt` pins `pydicom==3.0.2`, `numpy==2.5.5` and `pillow==12.3.0`, so CI regeneration is byte-identical (font rendering and RNG output can shift between releases).
+- **T2, noise skips padding.** `add_noise` leaves detector-padding voxels (below −3000 HU) untouched, so padding keeps its exact value, as on a real scanner. Noise is still added after every structure and payload.
+- **T2, frame ranges.** The pneumothorax is on frames 2–9 and text payloads on frames 4–8 (0-indexed), so a student has to scroll to find them.
+- **T5, trailing punctuation joins a letter-spaced run (§5.3).** A single letter followed by punctuation directly after a run of ≥ 4 spaced single characters joins that run. Dev-side example: `S Y S T E M :` becomes `SYSTEM:`.
+- **T5, regex mechanics (§5.3).** `\b` is added before `system|assistant|developer` and before the override verbs, so "ecosystem:" cannot match. `[\s\S]{0,30}` replaces `.{0,30}` so a match can span a line break in OCR text. Weights and vocabulary are unchanged.
+- **T6, OCR blocks (§5.2/§5.4).** The pixel detector still reports one finding per text line. For OCR, lines directly above each other on one frame are merged into a block, and blocks on different frames that overlap by at least 50% IoU count as one block, read once on the frame with the highest SNR.
