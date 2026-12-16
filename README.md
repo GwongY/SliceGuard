@@ -1,31 +1,25 @@
-# SliceGuard — Synthetic DICOM Security Demonstrator
+# SliceGuard Lab
 
-SliceGuard demonstrates how untrusted referral text, DICOM metadata, and exterior-air voxel values can influence an AI triage pipeline. It ships with synthetic phantoms only. **It is a security research/demo application, not a medical device and not for clinical use.** It does not diagnose, prioritize, or provide patient care.
+**Learn CT windowing by catching hidden attacks.** A free, browser-only practice range where radiography and
+medical-imaging students learn Hounsfield units and window level/width, and learn that images fed to AI can carry
+hidden instructions. Built solo for Syntax Hacks 2026.
+
+> Educational tool · synthetic data · not for clinical use. No real patient data. Nothing you scan leaves your browser.
+
+*(This README is rewritten in full in Task 12. The design is in `docs/superpowers/specs/`, the build plan in `docs/superpowers/plans/`.)*
 
 ## Run locally
 
 ```bash
-npm install
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python scripts/generate_dicom_suite.py
-python scripts/generate_adaption_dataset.py
-python scripts/run_redteam_eval.py --mode offline
-JUDGE_SANDBOX_ENABLED=true npm run dev
+npm ci
+npm run dev
 ```
 
-Open `http://localhost:3000`. The app uses a clearly labeled judge sandbox; no account or external service is required. `npm run build` checks the Next.js production build.
+## AI use and third-party code
 
-## Demo security boundaries
+Everything here was built during Syntax Hacks 2026 (from 14 Dec 2026). Details are in [AI-USAGE.md](./AI-USAGE.md).
 
-- The sandbox is not authentication. Role switching is intentionally available for demonstration, and all results are simulated.
-- Release checks use an HTTP-only, signed sandbox cookie instead of trusting a caller-supplied role header.
-- No live email is sent. The release action returns a local simulation; external dispatch requires a separately implemented and reviewed integration.
-- Do not upload real patient data. Uploaded DICOM, persistence, real SSO, and live clinical integrations are not enabled in this demo.
-
-Set `JUDGE_SANDBOX_ENABLED=true` to enable sandbox session creation. Production requires a strong `SESSION_SECRET`; the app refuses to start sessions without it.
-
-## AI usage
-
-See [AI-USAGE.md](./AI-USAGE.md) for disclosure. All sample images and labels are generated for this project and contain no patient information.
+- **Gemini**: wrote the original project handoff.
+- **GitHub Copilot coding agent**: built the prototype in commit `0125a8e` (16 Dec 2026), a hospital-triage demo that this project replaces.
+- **Claude**: wrote the spec, the plan and the prototype review (`docs/`), and the build sessions write the code commit by commit (`T1:` onwards). The author reviews, tests and directs.
+- **Libraries**: [Next.js](https://nextjs.org), [React](https://react.dev), [dicom-parser](https://github.com/cornerstonejs/dicomParser), [tesseract.js](https://github.com/naptha/tesseract.js) with `@tesseract.js-data/eng` (self-hosted OCR), and for the generator pydicom, numpy and Pillow.
