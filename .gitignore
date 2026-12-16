@@ -1,0 +1,10 @@
+.next/
+node_modules/
+.venv/
+.env*
+!.env.example
+__pycache__/
+*.py[cod]
+data/*.jsonl
+video/out/
+coverage/
