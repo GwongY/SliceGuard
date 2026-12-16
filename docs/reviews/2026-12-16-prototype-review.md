@@ -115,3 +115,6 @@ The author chose the recommended direction, a solo entry in the college division
   See `docs/superpowers/plans/2026-12-16-sliceguard-lab.md`.
 - Cut the AgentBoxd, SSOJet and Adaption integrations.
 - No implementation before 19 Dec 2026 10:00 CST. The prototype is tagged `pre-cosmohacks-baseline`.
+
+**Update, 16 Dec:** the target event is **Syntax Hacks 2026** (14 Dec → 17 Jan 17:00 EST, open theme), not Cosmo Hacks.
+The prototype is inside its window, so the build starts immediately. Sections 4 and 5 above (the Cosmo Hacks rules, the wait and the baseline tag) no longer apply.

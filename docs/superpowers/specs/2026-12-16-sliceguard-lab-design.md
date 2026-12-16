@@ -1,7 +1,6 @@
 # SliceGuard Lab: design spec
 
-*Written 16 Dec 2026, before the Cosmo Hacks build window. Planning only; no implementation.*
-*Implementation starts 19 Dec 2026 10:00 CST. The plan is `docs/superpowers/plans/2026-12-16-sliceguard-lab.md`.*
+*Written 16 Dec 2026 for **Syntax Hacks 2026** (14 Dec 2026 → 17 Jan 2027 17:00 EST). The plan is `docs/superpowers/plans/2026-12-16-sliceguard-lab.md`.*
 
 ## 1. One-line pitch
 
@@ -146,9 +145,12 @@ Next.js 16 static export (`output: "export"`), React 19, TypeScript. No server c
 browser-and-Node TypeScript in `src/lib/`. OCR uses tesseract.js with **self-hosted** assets under `/tesseract/`
 (no CDN). Tests: `node:test` via `tsx`. CI: GitHub Actions. Hosting: any static host (Vercel planned).
 
-## 8. Hackathon constraints (Cosmo Hacks 2026, college division, solo)
-- Build window: 19 Dec 2026 10:00 CST → 18 Jan 2027 16:00 CST. All implementation commits fall inside it.
-- Prior work, disclosed in README and `AI-USAGE.md`: the Gemini handoff, the Copilot prototype (commit `0125a8e`,
-  tag `pre-cosmohacks-baseline`), and this spec, the plan and the review (16 Dec).
-- Deliverables: public repo, 2–3 min video that opens with "College division", Devpost write-up, AI disclosure.
-- Judging, 20 points each: creativity, functionality, technical implementation, impact & theme fit, presentation.
+## 8. Hackathon constraints (Syntax Hacks 2026, solo)
+- Event: 14 Dec 2026 → **17 Jan 2027 17:00 EST** (18 Jan 06:00 HKT). "Projects must be built during the hackathon."
+  All work, including the 16 Dec prototype (`0125a8e`), falls inside the event.
+- Required: project description (what it does, who it is for, how to try it), a **live link**, and a **public code link with a README that has setup steps**.
+  Strongly recommended: a demo video of at most 3 minutes; judges watch it first. Optional: a pitch deck.
+- Judging: real problem (a clear person and a clear problem, shown helping), the build (works, hard parts are real), originality, the demo.
+- Disclose code, assets and libraries we did not write, and AI use (Gemini handoff, Copilot prototype, Claude build sessions).
+- Sponsor prizes in reach: **Best Login or Security (SSOJet)**, which SliceGuard targets as a security project, and Best Demo Video (CleanShot X).
+  Best Use of Adaption is a possible stretch only after the core is done.

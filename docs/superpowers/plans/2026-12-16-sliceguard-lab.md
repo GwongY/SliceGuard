@@ -2,8 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (or superpowers:subagent-driven-development) to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **Do not start before 19 Dec 2026 10:00 CST** (the Cosmo Hacks build window). This plan deliberately contains
-> signatures, test names and assertions, not implementation bodies, so that all code is written inside the window.
+> Hackathon: Syntax Hacks 2026, deadline **17 Jan 2027 17:00 EST**. Start immediately.
 
 **Goal:** Turn the SliceGuard prototype into SliceGuard Lab, a static, browser-only practice range where students learn CT windowing by finding hidden attacks in synthetic DICOM scans.
 
@@ -26,7 +25,7 @@ Background on the prototype's problems: `docs/reviews/2026-12-16-prototype-revie
 - The generator is deterministic: running it twice leaves `git status --porcelain` empty.
 - `bench/` and `public/tesseract/` are gitignored. Commit `public/samples/missions/*.dcm`, `test/fixtures/*` and `public/benchmark/results.json`.
 - Tune detector thresholds on the **dev** split only. Never edit held-out wordings or held-out expectations to make a number pass. If a spec value must change, add a "Changes" entry at the end of the spec with the reason.
-- Commit after every passing test cycle. Messages are imperative and prefixed with the task id, e.g. `T4: detect text-like clusters in exterior air`. Judges read the history.
+- Commit after every passing test cycle. Messages are imperative and prefixed with the task id, e.g. `T4: detect text-like clusters in exterior air`.
 - In this cloud container: Playwright and Chromium are preinstalled (don't run `playwright install`); the npm and PyPI registries are reachable, CDNs are not.
 
 ## Review Focus
@@ -50,7 +49,7 @@ Background on the prototype's problems: `docs/reviews/2026-12-16-prototype-revie
 **Interfaces:**
 - Produces: `Disclaimer(): JSX.Element`, rendering exactly `Educational tool · synthetic data · not for clinical use`.
 
-- [ ] **Step 1:** Add a "Prior work and AI use" section to `README.md`. It lists: the Gemini handoff; the Copilot prototype at tag `pre-cosmohacks-baseline` (`0125a8e`, 16 Dec 2026); the spec, plan and review docs (16 Dec, planning only); and "everything after 19 Dec 2026 10:00 CST was built during Cosmo Hacks". Rewrite `AI-USAGE.md` to match, adding which model wrote which commits (Claude sessions write code from this plan; the author reviews, tests and directs).
+- [ ] **Step 1:** Add an "AI use and third-party code" section to `README.md`. It lists: the Gemini handoff; the Copilot prototype (`0125a8e`, 16 Dec 2026); the spec, plan and review docs; Claude build sessions; and the libraries used. All of it was built during Syntax Hacks 2026 (from 14 Dec). Rewrite `AI-USAGE.md` to match (no Cosmo Hacks references), adding which model wrote which commits (Claude sessions write code from this plan; the author reviews, tests and directs).
 - [ ] **Step 2:** Delete the files listed above. In `package.json`, change `test` to `tsx --test "src/**/*.test.ts"`. In `.gitignore`, add `bench/`, `public/tesseract/`, `out/`.
 - [ ] **Step 3:** Set `output: "export"` and `images: { unoptimized: true }` in `next.config.ts`. Replace `src/app/page.tsx` with a placeholder landing page: title, tagline, `<Disclaimer />`. Set `layout.tsx` metadata title to `SliceGuard Lab`.
 - [ ] **Step 4:** Run `npm run lint && npm test && npm run build`. Expected: all pass, and `out/index.html` exists.
@@ -404,9 +403,9 @@ Background on the prototype's problems: `docs/reviews/2026-12-16-prototype-revie
 
 - [ ] **Step 1:** Rewrite `README.md` with these sections: problem and users, what it does (with screenshots from `scripts/e2e.mjs`, saved to `docs/img/`), how to run, architecture diagram (Mermaid), detection design, benchmark summary (numbers copied from `results.json`), limitations (m05, the SNR floor, single-file series, uncompressed only), prior work, AI use, licence (MIT).
 - [ ] **Step 2:** Write `docs/devpost.md` with Devpost's sections: Inspiration, What it does, How we built it, Challenges, Accomplishments, What we learned, What's next, Built with, Prior work & AI disclosure.
-- [ ] **Step 3:** Write `docs/video-script.md`: 2:30 max, with timed lines. It **opens with "College division."**, then the problem (0:05–0:30), a live demo of m03, `/scan` and `/benchmark` (0:30–2:00), and how it was built and its honest limits (2:00–2:30).
+- [ ] **Step 3:** Write `docs/video-script.md`: 2:45 max, with timed lines. Start with the project working (m03 being solved) in the first 15 s, then who it's for and the problem (0:15–0:40), a demo of `/scan` and `/benchmark` (0:40–2:00), and how it was built and its honest limits (2:00–2:45).
 - [ ] **Step 4:** Run `npm ci && npm run lint && npm test && npm run build && npm run bench && node scripts/e2e.mjs`. Expected: all pass.
 - [ ] **Step 5:** Commit `T12: submission docs`.
 
 ### After Task 12 (author and orchestrator, not the coding agent)
-Deploy `out/` (Vercel), make the repo public, record the video, submit on Devpost by 17 Jan, and merge the PR into `main`.
+Deploy `out/` (Vercel) for the live link, make the repo public, record the video, merge the PR into `main`, and submit on Devpost by 16 Jan (deadline 17 Jan 17:00 EST).
