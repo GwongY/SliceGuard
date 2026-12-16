@@ -8,20 +8,25 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "tsx --test \"src/**/*.test.ts\"",
-    "bench": "python scripts/generate_samples.py bench && tsx scripts/benchmark.ts"
+    "bench": "python scripts/generate_samples.py bench && tsx scripts/benchmark.ts",
+    "postinstall": "node scripts/copy-tesseract-assets.mjs"
   },
   "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
     "dicom-parser": "^1.8.21",
     "next": "^16.5.2",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.7",
     "eslint": "^9.30.1",
     "eslint-config-next": "^16.5.2",
+    "pngjs": "^7.0.0",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3"
   }

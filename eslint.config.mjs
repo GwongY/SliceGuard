@@ -1,5 +1,9 @@
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypeScript from "eslint-config-next/typescript";
 
-const config = [...nextCoreWebVitals, ...nextTypeScript];
+const config = [
+  { ignores: ["public/tesseract/**", "out/**", "bench/**", ".next/**", ".venv/**"] },
+  ...nextCoreWebVitals,
+  ...nextTypeScript,
+];
 export default config;

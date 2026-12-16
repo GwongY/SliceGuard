@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useRef, useState, type DragEvent } from "react";
+import { createBrowserOcr } from "@/lib/ocr/browser";
 import { DicomLoadError, errorMessage } from "@/lib/dicom/load";
-import { analyzeDicom, type Report } from "@/lib/detect/report";
+import { analyzeDicom, type OcrFn, type Report } from "@/lib/detect/report";
 import HeaderTable from "./HeaderTable";
 import PreambleHex from "./PreambleHex";
 import ReportPanel from "./ReportPanel";
@@ -18,18 +19,29 @@ export default function ScanTool() {
   const [hasFile, setHasFile] = useState(false);
   const [dragging, setDragging] = useState(false);
 
+  // OCR runs only when the pixel detector finds something. Its engine and data come from this site's /tesseract/ folder.
+  const ocrRef = useRef<OcrFn | null>(null);
+  const safeOcr = useCallback<OcrFn>(async (vol, finding, baseline) => {
+    try {
+      ocrRef.current ??= createBrowserOcr();
+      return await ocrRef.current(vol, finding, baseline);
+    } catch {
+      return ""; // OCR is a bonus: the pixel finding still stands without it
+    }
+  }, []);
+
   const analyse = useCallback(async (bytes: Uint8Array, referralNote: string) => {
     setBusy(true);
     setError(null);
     try {
-      setReport(await analyzeDicom(bytes, { referralNote }));
+      setReport(await analyzeDicom(bytes, { referralNote, ocr: safeOcr }));
     } catch (e) {
       setReport(null);
       setError(e instanceof DicomLoadError ? errorMessage(e.code) : "Something went wrong while reading that file.");
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [safeOcr]);
 
   const handleFile = useCallback(
     async (file: File | undefined) => {

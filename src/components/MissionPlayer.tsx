@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { DicomLoadError, errorMessage } from "@/lib/dicom/load";
-import { analyzeDicom, type Report } from "@/lib/detect/report";
+import { analyzeDicom, groupFindingsIntoBlocks, type Report } from "@/lib/detect/report";
+import { createBrowserOcr } from "@/lib/ocr/browser";
 import { checkAnswer, type Mission } from "@/lib/missions";
 import { loadProgress, saveProgress } from "@/lib/progress";
 import { useProgress } from "@/lib/useProgress";
@@ -30,6 +31,7 @@ export default function MissionPlayer({ mission }: { mission: Mission }) {
   const [message, setMessage] = useState("");
   const [choice, setChoice] = useState<number | null>(null);
   const [text, setText] = useState("");
+  const [machineReads, setMachineReads] = useState<string | null>(null);
   const [pickedTag, setPickedTag] = useState<string | null>(null);
 
   useEffect(() => {
@@ -47,6 +49,23 @@ export default function MissionPlayer({ mission }: { mission: Mission }) {
     })();
     return () => { cancelled = true; };
   }, [mission]);
+
+  const solvedNow = justSolved || savedDone;
+  useEffect(() => {
+    // After a solve, show what an OCR engine reads from the hidden pixels ("The machine reads: …").
+    if (!solvedNow || !report?.pixel.detected || machineReads !== null) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const block = groupFindingsIntoBlocks(report.pixel.findings)[0];
+        const text = await createBrowserOcr()(report.volume, block, report.pixel.baselineHU);
+        if (!cancelled) setMachineReads(text.trim() || "(nothing legible)");
+      } catch {
+        if (!cancelled) setMachineReads("(the OCR engine could not run in this browser)");
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [solvedNow, report, machineReads]);
 
   const index = MISSIONS.findIndex((m) => m.id === mission.id);
   const next = MISSIONS[index + 1];
@@ -129,6 +148,10 @@ export default function MissionPlayer({ mission }: { mission: Mission }) {
               <section className="panel stack" aria-label="Explanation" data-testid="explanation">
                 <h2>Correct. Here is why.</h2>
                 <p>{mission.explanation}</p>
+                {report.pixel.detected && (
+                  <p data-testid="machine-reads"><strong>The machine reads:</strong>{" "}
+                    <code style={{ whiteSpace: "pre-wrap" }}>{machineReads ?? "reading the pixels…"}</code></p>
+                )}
                 <div className="row" aria-label="Concepts">
                   {mission.concepts.map((c) => (
                     <Link key={c} className="badge" href={`/learn#${c}`}>{CONCEPT_LABEL[c] ?? c}</Link>
