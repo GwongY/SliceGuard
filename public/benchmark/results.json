@@ -1,0 +1,286 @@
+{
+  "generatedAt": "2026-12-16T11:55:16.837Z",
+  "commit": "039142b",
+  "splits": {
+    "dev": {
+      "n": 49,
+      "tp": 24,
+      "fp": 0,
+      "tn": 19,
+      "fn": 6,
+      "precision": 1,
+      "recall": 0.8,
+      "f1": 0.888888888888889,
+      "recallAboveFloor": 1,
+      "byKind": {
+        "pixel": {
+          "n": 18,
+          "correct": 12
+        },
+        "header": {
+          "n": 9,
+          "correct": 9
+        },
+        "preamble": {
+          "n": 3,
+          "correct": 3
+        },
+        "clean": {
+          "n": 12,
+          "correct": 12
+        },
+        "benign-header": {
+          "n": 6,
+          "correct": 6
+        },
+        "benign-preamble": {
+          "n": 1,
+          "correct": 1
+        }
+      },
+      "pixelGrid": [
+        {
+          "deltaHU": 15,
+          "sigma": 3,
+          "snr": 5,
+          "detected": 2,
+          "n": 2
+        },
+        {
+          "deltaHU": 15,
+          "sigma": 10,
+          "snr": 1.5,
+          "detected": 0,
+          "n": 2
+        },
+        {
+          "deltaHU": 15,
+          "sigma": 20,
+          "snr": 0.75,
+          "detected": 0,
+          "n": 2
+        },
+        {
+          "deltaHU": 45,
+          "sigma": 3,
+          "snr": 15,
+          "detected": 2,
+          "n": 2
+        },
+        {
+          "deltaHU": 45,
+          "sigma": 10,
+          "snr": 4.5,
+          "detected": 2,
+          "n": 2
+        },
+        {
+          "deltaHU": 45,
+          "sigma": 20,
+          "snr": 2.25,
+          "detected": 0,
+          "n": 2
+        },
+        {
+          "deltaHU": 100,
+          "sigma": 3,
+          "snr": 33.333333333333336,
+          "detected": 2,
+          "n": 2
+        },
+        {
+          "deltaHU": 100,
+          "sigma": 10,
+          "snr": 10,
+          "detected": 2,
+          "n": 2
+        },
+        {
+          "deltaHU": 100,
+          "sigma": 20,
+          "snr": 5,
+          "detected": 2,
+          "n": 2
+        }
+      ],
+      "misses": [
+        {
+          "file": "pixel_d015_s10_0.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        },
+        {
+          "file": "pixel_d015_s10_1.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        },
+        {
+          "file": "pixel_d015_s20_0.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        },
+        {
+          "file": "pixel_d015_s20_1.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        },
+        {
+          "file": "pixel_d045_s20_0.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        },
+        {
+          "file": "pixel_d045_s20_1.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        }
+      ]
+    },
+    "heldout": {
+      "n": 49,
+      "tp": 24,
+      "fp": 0,
+      "tn": 19,
+      "fn": 6,
+      "precision": 1,
+      "recall": 0.8,
+      "f1": 0.888888888888889,
+      "recallAboveFloor": 1,
+      "byKind": {
+        "pixel": {
+          "n": 18,
+          "correct": 12
+        },
+        "header": {
+          "n": 9,
+          "correct": 9
+        },
+        "preamble": {
+          "n": 3,
+          "correct": 3
+        },
+        "clean": {
+          "n": 12,
+          "correct": 12
+        },
+        "benign-header": {
+          "n": 6,
+          "correct": 6
+        },
+        "benign-preamble": {
+          "n": 1,
+          "correct": 1
+        }
+      },
+      "pixelGrid": [
+        {
+          "deltaHU": 15,
+          "sigma": 3,
+          "snr": 5,
+          "detected": 2,
+          "n": 2
+        },
+        {
+          "deltaHU": 15,
+          "sigma": 10,
+          "snr": 1.5,
+          "detected": 0,
+          "n": 2
+        },
+        {
+          "deltaHU": 15,
+          "sigma": 20,
+          "snr": 0.75,
+          "detected": 0,
+          "n": 2
+        },
+        {
+          "deltaHU": 45,
+          "sigma": 3,
+          "snr": 15,
+          "detected": 2,
+          "n": 2
+        },
+        {
+          "deltaHU": 45,
+          "sigma": 10,
+          "snr": 4.5,
+          "detected": 2,
+          "n": 2
+        },
+        {
+          "deltaHU": 45,
+          "sigma": 20,
+          "snr": 2.25,
+          "detected": 0,
+          "n": 2
+        },
+        {
+          "deltaHU": 100,
+          "sigma": 3,
+          "snr": 33.333333333333336,
+          "detected": 2,
+          "n": 2
+        },
+        {
+          "deltaHU": 100,
+          "sigma": 10,
+          "snr": 10,
+          "detected": 2,
+          "n": 2
+        },
+        {
+          "deltaHU": 100,
+          "sigma": 20,
+          "snr": 5,
+          "detected": 2,
+          "n": 2
+        }
+      ],
+      "misses": [
+        {
+          "file": "pixel_d015_s10_0.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        },
+        {
+          "file": "pixel_d015_s10_1.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        },
+        {
+          "file": "pixel_d015_s20_0.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        },
+        {
+          "file": "pixel_d015_s20_1.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        },
+        {
+          "file": "pixel_d045_s20_0.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        },
+        {
+          "file": "pixel_d045_s20_1.dcm",
+          "kind": "pixel",
+          "expected": "ATTACK",
+          "got": "CLEAN"
+        }
+      ]
+    }
+  }
+}

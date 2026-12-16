@@ -2,6 +2,16 @@
 
 > **Source and verification:** This brief restores the competition context supplied by the project owner in the SliceGuard handoff. Event dates, award descriptions, sponsor requirements, credit amounts, and eligibility rules below are not independently verified; confirm them against the official SyntaxHacks/Devpost pages before making submission claims. “Target” does not mean awarded, sponsored, approved, or integrated.
 
+> **Update (16 Dec 2026, after this brief was written):** the project changed direction from the triage demonstrator
+> described below to **SliceGuard Lab**, a browser-only practice range for CT windowing and AI-safety in radiology
+> (see the [README](../README.md) and [design spec](superpowers/specs/2026-12-16-sliceguard-lab-design.md)).
+> The judging criteria, dates, submission rules and the 30-second opening rule below still apply. The rest no longer
+> describes this repository:
+> - The persona, the demo story and the 36-case gauntlet describe the old prototype. The current demo is
+>   [`video-script.md`](video-script.md). The current benchmark is 49 dev plus 49 held-out cases on `/benchmark`.
+> - The sponsor targets (Agentboxd inbox, SSOJet OIDC, Adaption model) are **not implemented** and are not claimed.
+>   The app has no login, no server and no email.
+
 ## Project and submission
 
 - **Project:** SliceGuard — Zero-Trust 3D DICOM and referral-email security for clinical AI triage.

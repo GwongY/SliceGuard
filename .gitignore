@@ -8,3 +8,6 @@ __pycache__/
 data/*.jsonl
 video/out/
 coverage/
+bench/
+public/tesseract/
+out/

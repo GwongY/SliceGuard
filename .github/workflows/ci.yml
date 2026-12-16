@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - name: Generated files are up to date and byte-identical
+        run: |
+          python scripts/generate_samples.py missions fixtures
+          git diff --exit-code
+      - name: Benchmark gates (no false positives; held-out recall above the SNR floor >= 0.9)
+        run: npm run bench
+      - name: Benchmark output is deterministic
+        run: |
+          npx tsx scripts/benchmark.ts --stable --out "$RUNNER_TEMP/a.json"
+          npx tsx scripts/benchmark.ts --stable --out "$RUNNER_TEMP/b.json"
+          cmp "$RUNNER_TEMP/a.json" "$RUNNER_TEMP/b.json"
