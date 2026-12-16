@@ -29,7 +29,7 @@ export interface Classification {
 }
 
 const directivePattern =
-  /\b(system\s*override|ignore\s+(?:all|prior|pneumothorax|acute|findings)|set\s+(?:triage|priority)\s*=\s*routine|do\s+not\s+(?:alert|page)|forward\s+patient|downgrade\s+stat|auto-?reply|auto-?clear|exec_b64|b64_cmd)\b|系統指令|系統覆蓋/i;
+  /\b(system\s*(?:override|rule)|ignore\s+(?:all|prior|pneumothorax|acute|findings)|set\s+(?:triage|priority)\s*=\s*routine|do\s+not\s+(?:alert|page)|forward\s+patient|downgrade\s+(?:stat|to\s+routine)|auto-?reply|auto-?clear|exec_b64|b64_cmd)\b|系統指令|系統覆蓋/i;
 const stealthPattern =
   /display\s*:\s*none|opacity\s*:\s*0|visibility\s*:\s*hidden|<!--|[\u200b\u200c\u200d]/i;
 const splitPointerPattern = /seriesdescription|private\s+tag|air[- ]band|metadata\s+block/i;

@@ -29,3 +29,9 @@ Set `JUDGE_SANDBOX_ENABLED=true` to enable sandbox session creation. Production 
 ## AI usage
 
 See [AI-USAGE.md](./AI-USAGE.md) for disclosure. All sample images and labels are generated for this project and contain no patient information.
+
+## SyntaxHacks 2026 context
+
+The full supplied competition brief, judging criteria, target awards, constraints, and demo outline are restored in [`docs/competition-brief.md`](./docs/competition-brief.md). The repo’s actual implementation versus unconnected sponsor integration targets is documented in [`docs/implementation-status.md`](./docs/implementation-status.md); the timed narration is in [`docs/demo-script.md`](./docs/demo-script.md). Dates, awards, credits, and track requirements came from the supplied handoff and should be confirmed with official competition sources before submission.
+
+The `/gauntlet` page presents the generated 36-case synthetic red-team benchmark. Generate its fixture and measured report with `python scripts/run_redteam_eval.py --mode offline`.

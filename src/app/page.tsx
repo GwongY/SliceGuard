@@ -127,6 +127,10 @@ export default function Home() {
         </div>
         <span className="badge">JUDGE SANDBOX · {role ?? "NO SESSION"}</span>
       </header>
+      <nav className="toolbar" aria-label="Project tools">
+        <a className="button" href="/gauntlet">36-case red-team gauntlet →</a>
+        <a className="button" href="https://github.com/GwongY/SliceGuard/blob/main/docs/competition-brief.md" target="_blank" rel="noreferrer">Competition brief</a>
+      </nav>
       <div className="notice"><strong>Research demo only.</strong> Synthetic data, deterministic rules, and simulated release. Not for clinical use; no real patient data or outbound email.</div>
       <section className="stats">
         <div className="stat"><div className="eyebrow">SYNTHETIC CASES</div><div className="metric">{samples.length}</div></div>
