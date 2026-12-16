@@ -8,7 +8,7 @@ DICOM header, and in the first 128 bytes of the file. You can also drop in your 
 
 > Educational tool · synthetic data · not for clinical use. No real patient data. Files you scan never leave your browser.
 
-Built solo for **Syntax Hacks 2026**. Live link: *(added after deployment)*.
+Built solo for **Syntax Hacks 2026**. Live link: **https://slice-guard.vercel.app** (no login).
 
 ![The scan page flags a hidden message in a synthetic CT slice](docs/img/scan-attack.png)
 

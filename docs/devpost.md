@@ -2,7 +2,7 @@
 
 **Tagline:** Learn CT windowing by catching hidden attacks.
 
-**Links:** live site *(add after deployment)* · code https://github.com/gwongy/sliceguard *(public after the author makes the repo public)*
+**Links:** live site https://slice-guard.vercel.app (no login) · code https://github.com/GwongY/SliceGuard
 
 ## Inspiration
 
